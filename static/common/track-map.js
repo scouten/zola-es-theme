@@ -244,7 +244,21 @@
   const segDist = s => s.dist_m != null ? s.dist_m : (cum[s.end] - cum[s.start]);
 
   // ------------------------------------------------------------ view (what the reader is looking at)
+  // The photo nearest the reading line. A page that lays its photos out its own way can say which one the reader
+  // is on by setting `window.esTrackMapCurrentPhoto` to a function that returns that photo's `.es_image` or
+  // `.es_video` element (or null to leave the choice here), so the map moves on in step with the page. A photo the
+  // map has no place for stands in for the last one before it that it does.
   function currentItem() {
+    const pick = typeof window.esTrackMapCurrentPhoto === 'function' ? window.esTrackMapCurrentPhoto() : null;
+    if (pick && items.length) {
+      let chosen = items[0];
+      for (const it of items) {
+        if (it.el === pick) return it;
+        if (it.el.compareDocumentPosition(pick) & Node.DOCUMENT_POSITION_FOLLOWING) chosen = it;
+      }
+      return chosen;
+    }
+
     const y = innerHeight * 0.45;
     let best = null, bd = Infinity;
     for (const it of items) {
