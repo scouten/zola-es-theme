@@ -250,9 +250,10 @@
   // map has no place for stands in for the last one before it that it does.
   function currentItem() {
     const pick = typeof window.esTrackMapCurrentPhoto === 'function' ? window.esTrackMapCurrentPhoto() : null;
-    if (pick && items.length) {
-      let chosen = items[0];
-      for (const it of items) {
+    const located = items.filter(it => it.kind === 'photo');
+    if (pick && located.length) {
+      let chosen = located[0];
+      for (const it of located) {
         if (it.el === pick) return it;
         if (it.el.compareDocumentPosition(pick) & Node.DOCUMENT_POSITION_FOLLOWING) chosen = it;
       }
