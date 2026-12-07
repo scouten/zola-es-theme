@@ -354,9 +354,18 @@
     const a = pts[lo], b = pts[lo + 1], span = cum[lo + 1] - cum[lo], u = span > 0 ? Math.min(Math.max((m - cum[lo]) / span, 0), 1) : 0;
     return { idx: lo, dot: [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u] };
   }
+  // A clip's video is found by its player's id as well as in its place on the page, since a page's own layout may
+  // have moved the player elsewhere (as the split layout does, onto its stage). Once Video.js has set up the player,
+  // the id is on its wrapper, not the <video>.
+  function clipVideo(p, id) {
+    const inPlace = p.el.querySelector('video');
+    if (inPlace) return inPlace;
+    const el = document.getElementById(id);
+    return el && (el.tagName === 'VIDEO' ? el : el.querySelector('video'));
+  }
   function attachClips(clips) {
     (clips || []).forEach(c => {
-      const p = photos.find(q => q.id === c.id), video = p && p.el.querySelector('video');
+      const p = photos.find(q => q.id === c.id), video = p && clipVideo(p, c.id);
       if (!video || !SEGMENTS[c.leg] || !Array.isArray(c.f) || !c.f.length || !Array.isArray(c.kmh)) return;
       p.clip = c; p.video = video;
       ['play', 'pause', 'ended', 'seeked', 'timeupdate'].forEach(ev => video.addEventListener(ev, onClipEvent));
