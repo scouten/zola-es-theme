@@ -1171,6 +1171,14 @@
     map = new maplibregl.Map({ container: 'es-track-canvas', style: buildStyle(), attributionControl: false, fadeDuration: 0, maxZoom: 17, minZoom: LEAST_ZOOM, pitchWithRotate: false, bounds: dayBounds(), fitBoundsOptions: { padding: isPhone() ? 14 : 26, maxZoom: 15 } });
     map.setMinZoom(floorZoom(Math.min(wholeDayZoom(), map.getZoom())));
     setInteractive(false);
+
+    // On the page, a two-finger swipe (or a mouse wheel) over the docked map scrolls the page, as it does everywhere
+    // else, rather than zooming the map. A pinch still zooms: browsers send it as a wheel with the Ctrl key held, as
+    // they do Ctrl (or ⌘) and the wheel. Caught on the way down, a plain wheel never reaches MapLibre's handler on
+    // the canvas, and the page scrolls as usual. The expanded map, with the page held still behind it, keeps both.
+    map.getContainer().addEventListener('wheel', e => {
+      if (placement === 'docked' && !e.ctrlKey && !e.metaKey) e.stopPropagation();
+    }, { capture: true });
     map.on('load', () => {
       mapReady = true; lastCamKey = null; lastGrad = ''; lastPhotoIdx = '';
       setInteractive(placement !== 'corner');
