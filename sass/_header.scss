@@ -1,6 +1,5 @@
 header {
     background: linear-gradient( $dark-accent-background, 70%, $dark-accent-background, 90%, rgba(31, 26, 23, 0));
-    opacity: 0;
     display: block;
     color: #ccc;
     height: 4.5em;
@@ -10,8 +9,7 @@ header {
     position: fixed;
 	top: 0;
 	left: 0;
-    transition: opacity 0.5s;
-    
+
     .full-name, .short-name {
         position: fixed;
         overflow: hidden;
@@ -20,20 +18,20 @@ header {
         left: .6em;
     }
 
-    .full-name { opacity: 100%; }
+    // Every page opens on the compact form of the site name, followed by the page title. A site can bring
+    // back the full name (as the ericscouten.com home page does) by flipping these two opacities.
+    .full-name { opacity: 0; }
 
     // The page title stays on the logo's line: a long one is cut short with an ellipsis rather than wrapping
-    // into the page below.
+    // into the page below or running under the links at the right.
     .short-name {
-        opacity: 0;
-        right: .6em;
+        opacity: 1;
+        right: 15rem;
         white-space: nowrap;
         text-overflow: ellipsis;
     }
 
     .title {
-        opacity: 0;
-        transition: opacity 0.5s;
         color: #56575c;
         font-family: $header-font-family;
         font-weight: $header-font-weight-normal;
@@ -43,18 +41,64 @@ header {
     }
 }
 
+// The "About Eric" link and the search field sit at the right end of the header, on the logo's line.
+.header-links {
+    position: fixed;
+
+    // Centered on the logo, whether or not the search field is there.
+    top: .9em;
+    height: 2.5em;
+    right: 1em;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    font-family: $header-font-family;
+    font-weight: $header-font-weight-normal;
+
+    .about-link {
+        color: #807f79;
+        white-space: nowrap;
+    }
+
+    .about-link:hover {
+        color: white;
+        text-decoration: none;
+    }
+
+    .search-assembly {
+        input {
+            opacity: 40%;
+            max-width: 7em;
+            transition: max-width 0.3s;
+        }
+
+        input:focus {
+            opacity: 100%;
+            max-width: 12em;
+        }
+
+        #search { border-color: #56575c; }
+        .control .icon { color: #807f79; }
+        .control .input:focus ~ .icon { color: white; }
+
+        .input {
+            background-color: #18181c;
+            color: #ccc;
+            font-family: $header-font-family;
+            font-weight: $header-font-weight-normal;
+        }
+
+        .input::placeholder { color: #56575c; }
+    }
+}
+
 .es-dark-mode header .search-assembly .input { color: #fff; }
 
-header.show-header {
-    opacity: 100%;
-    .full-name { opacity: 100%; }
-}
+// The fixed header covers the top of the page, so start the page's content below it.
+header ~ section.section { padding-top: 5rem !important; }
 
-header.show-page-title {
-    .full-name { opacity: 0%; }
-    .short-name { opacity: 100%; }
-    .title { opacity: 100%; }
-}
+// The floating search field would sit over the full-screen map's controls: hide it while the map is open.
+body:has(.es-track-modal:not([hidden])) header .search-assembly { display: none; }
 
 .es-com {
     font-family: john-doe, serif;
@@ -81,4 +125,11 @@ header.show-page-title {
 
 @media screen and (max-width: 600px) {
     .es-com { font-size: 100%; }
+    header .short-name { right: 11.5rem; }
+    .header-links { gap: .6em; font-size: 90%; }
+    .header-links .search-assembly input { max-width: 6.5em; }
+    .about-link__name { display: none; }
+
+    // There's no room for the link once the search field widens to take a query.
+    .header-links:focus-within .about-link { display: none; }
 }
