@@ -41,19 +41,29 @@ header {
     }
 }
 
-// The "About Eric" link and the search field sit at the right end of the header, on the logo's line.
+// The "About Eric" link and the search field sit at the right end of the header, on the logo's line. This
+// block copies the site name's position and type and holds an invisible stand-in for the 48px logo, so its
+// baseline falls exactly where the site name's does, whatever fonts the browser ends up with.
 .header-links {
     position: fixed;
+    top: .4em;
+    right: .6em;
+    font-family: john-doe, serif;
+    font-size: 160%;
+    font-weight: 700;
+    white-space: nowrap;
 
-    // Centered on the logo, whether or not the search field is there.
-    top: .9em;
-    height: 2.5em;
-    right: 1em;
-    display: flex;
-    align-items: center;
-    gap: 1em;
-    font-family: $header-font-family;
-    font-weight: $header-font-weight-normal;
+    &::before {
+        content: "";
+        display: inline-block;
+        width: 0;
+        height: 48px;
+    }
+
+    .about-link, .search-assembly {
+        font-family: $header-font-family;
+        font-weight: $header-font-weight-normal;
+    }
 
     // A quieter cousin of the pill-shaped labels on the ericscouten.com home page.
     .about-link {
@@ -69,10 +79,10 @@ header {
         white-space: nowrap;
         transition: background 0.2s, color 0.2s;
 
-        // The links are centered on the logo; this drops the pill so its bottom edge rests on the site name's
-        // baseline, at the foot of the logo.
-        position: relative;
-        top: .3rem;
+        // With its overflow hidden, an inline block's baseline is its bottom edge, so the pill rests on the
+        // site name's baseline.
+        overflow: hidden;
+        vertical-align: baseline;
     }
 
     .about-link:hover {
@@ -81,7 +91,15 @@ header {
         text-decoration: none;
     }
 
+    // The search field is centered on the 48px logo instead: its 40px box hangs from the top of the line, 4px
+    // down.
     .search-assembly {
+        display: inline-block;
+        vertical-align: top;
+        margin-top: 4px;
+        margin-left: .6rem;
+        font-size: 1rem;
+
         input {
             opacity: 40%;
             max-width: 7em;
@@ -142,7 +160,8 @@ body:has(.es-track-modal:not([hidden])) header .search-assembly { display: none;
 @media screen and (max-width: 600px) {
     .es-com { font-size: 100%; }
     header .short-name { right: 11.5rem; }
-    .header-links { gap: .6em; font-size: 90%; }
+    .header-links { font-size: 100%; }
+    .header-links .search-assembly { margin-left: .4rem; font-size: .9rem; }
     .header-links .search-assembly input { max-width: 6.5em; }
     .about-link__name { display: none; }
 
