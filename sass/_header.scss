@@ -69,10 +69,10 @@ header {
         white-space: nowrap;
         transition: background 0.2s, color 0.2s;
 
-        // The links are centered on the logo, but this text should share the site name's baseline, which sits at
-        // the foot of the logo.
+        // The links are centered on the logo; this drops the pill to sit near the site name's baseline, at the foot
+        // of the logo. (It rides a few pixels above the exact baseline, which reads better optically.)
         position: relative;
-        top: .8rem;
+        top: .55rem;
     }
 
     .about-link:hover {
