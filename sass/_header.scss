@@ -69,10 +69,10 @@ header {
         white-space: nowrap;
         transition: background 0.2s, color 0.2s;
 
-        // The links are centered on the logo; this drops the pill to sit near the site name's baseline, at the foot
-        // of the logo. (It rides a few pixels above the exact baseline, which reads better optically.)
+        // The links are centered on the logo; this drops the pill so its bottom edge rests on the site name's
+        // baseline, at the foot of the logo.
         position: relative;
-        top: .55rem;
+        top: .3rem;
     }
 
     .about-link:hover {
