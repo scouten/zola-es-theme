@@ -247,9 +247,11 @@
   // The photo nearest the reading line. A page that lays its photos out its own way can say which one the reader
   // is on by setting `window.esTrackMapCurrentPhoto` to a function that returns that photo's `.es_image` or
   // `.es_video` element (or null to leave the choice here), so the map moves on in step with the page. A photo the
-  // map has no place for stands in for the last one before it that it does.
+  // map has no place for stands in for the last one before it that it does. The function returns 'start' while the
+  // page is still ahead of its first photo, as on an opening screen, for the whole day.
   function currentItem() {
     const pick = typeof window.esTrackMapCurrentPhoto === 'function' ? window.esTrackMapCurrentPhoto() : null;
+    if (pick === 'start') return { kind: 'start' };  // Ahead of every item, so `computeView` shows the whole day.
     const located = items.filter(it => it.kind === 'photo');
     if (pick && located.length) {
       let chosen = located[0];
