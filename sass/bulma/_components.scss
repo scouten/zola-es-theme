@@ -129,31 +129,3 @@ $card-content-padding: 1.5rem !default;
   padding: $card-content-padding;
 }
 
-// Media object.
-$media-spacing: 1rem !default;
-
-.media {
-  align-items: flex-start;
-  display: flex;
-  text-align: inherit;
-}
-
-.media-left {
-  flex-basis: auto;
-  flex-grow: 0;
-  flex-shrink: 0;
-  margin-right: $media-spacing;
-}
-
-.media-content {
-  flex-basis: auto;
-  flex-grow: 1;
-  flex-shrink: 1;
-  text-align: inherit;
-}
-
-@media screen and (max-width: $tablet - 1px) {
-  .media-content {
-    overflow-x: auto;
-  }
-}
