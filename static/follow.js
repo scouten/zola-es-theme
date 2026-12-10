@@ -208,6 +208,9 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       el.classList.toggle('is-tucked', entry.isIntersecting);
+
+      // Out of sight, it is out of reach too, so the keyboard's focus never lands on a control no one can see.
+      el.inert = entry.isIntersecting;
     }).observe(footer);
   }
 
