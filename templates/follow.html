@@ -1,0 +1,55 @@
+{#-
+  A quiet invitation to subscribe or follow, for a reader who has spent a while with the site (templates/base.html
+  includes it in the `cta` block). It stays hidden until static/follow.js decides the reader is engaged, and it
+  goes away for a while once they close it, subscribe, or follow a link. The styles are in sass/_follow.scss.
+
+  A site tunes it under `[extra]`:
+  - `follow_prompt = false` leaves it out.
+  - `follow_kicker` is the small line over the text ("Enjoying this?" unless set).
+  - `article_type` names what the newsletter brings, as in the form at the foot of the page.
+  - `follow_variant` picks its look (a reader's own `?follow=card|pill|bar` overrides it for a visit):
+    - `card` (the default): a small card in the corner with the form and the links.
+    - `pill`: a small rounded button in the corner that opens into the card.
+    - `bar`: the card's contents on one line across the foot of the window.
+-#}
+{%- set follow_variant = config.extra | get(key="follow_variant", default="card") -%}
+{%- set follow_kicker = config.extra | get(key="follow_kicker", default="Enjoying this?") -%}
+{%- set follow_noun = config.extra | get(key="article_type", default="stories") -%}
+<aside id="es-follow" class="es-follow" data-variant="{{ follow_variant }}" aria-label="Follow along" hidden>
+  <div class="es-follow-pill">
+    <button type="button" class="es-follow-open" aria-expanded="false" aria-controls="es-follow-panel">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      <span>New {{ follow_noun }} by email</span>
+    </button>
+    <button type="button" class="es-follow-close" aria-label="Not now">
+      <span aria-hidden="true">×</span>
+    </button>
+  </div>
+  <div class="es-follow-panel" id="es-follow-panel">
+    <button type="button" class="es-follow-close" aria-label="Not now">
+      <span aria-hidden="true">×</span>
+    </button>
+    <div class="es-follow-words">
+      <p class="es-follow-kicker">{{ follow_kicker }}</p>
+      <p class="es-follow-text">Get new {{ follow_noun }} by email: free, occasional, and never more than weekly.</p>
+    </div>
+    <form class="es-follow-form"
+      action="https://buttondown.email/api/emails/embed-subscribe/scouten"
+      method="post"
+      target="popupwindow">
+      <input type="email" name="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email">
+      <input type="hidden" name="tag" value="{{ config.extra.es_site }}">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="es-follow-thanks" hidden>Thank you! Look for an email from Buttondown to confirm.</p>
+    <p class="es-follow-or">
+      <span class="es-follow-or-label">Or follow along:</span>
+      <a href="{{ config.extra.mastodon_site_url | default(value='https://ericscouten.social/@scouten') }}" data-follow="mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i> Mastodon</a>
+      {%- if config.generate_feeds %}
+      <a href="{{ get_url(path=config.feed_filenames | first, trailing_slash=false) | safe }}" data-follow="rss"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
+      {%- endif %}
+      <a href="#subscribe" data-follow="more">More …</a>
+    </p>
+  </div>
+</aside>
+<script src="/follow.js" defer></script>
