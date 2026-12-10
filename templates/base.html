@@ -162,14 +162,6 @@
             <b>Mastodon</b> <span class="optional">@scouten@ericscouten.social</span>
           </a>
         </li>
-        {%- if config.extra.mastodon_site_account and config.extra.mastodon_site_url -%}
-        <li>
-          <a href="{{ config.extra.mastodon_site_url }}">
-            <span class="icon is-small"><i class="fab fa-mastodon"></i></span>
-            <b>Mastodon</b> {{ config.extra.mastodon_site_account }} <span class="optional">(for this site)</span>
-          </a>
-        </li>
-        {%- endif -%}
         <li>
           <a href="https://www.linkedin.com/in/ericscouten/">
             <span class="icon is-small"><i class="fab fa-linkedin"></i></span>
@@ -204,6 +196,14 @@
     </inner>
     {%- endblock cta -%}
   </cta>
+
+  {#- The same invitation, in a small card for a reader who has spent a while here (templates/follow.html). It
+      stands down wherever the block above is emptied or hidden, and a page can empty `follow` to leave it out. -#}
+  {%- block follow -%}
+  {%- if config.extra | get(key="follow_prompt", default=true) -%}
+  {%- include "follow.html" -%}
+  {%- endif -%}
+  {%- endblock follow -%}
 
   <footer>
     {%- block footer -%}

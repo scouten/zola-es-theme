@@ -1,0 +1,340 @@
+// The "follow along" prompt (templates/follow.html, static/follow.js): a small invitation to subscribe or follow,
+// fixed at the foot of the window. Its three looks (`data-variant`) share the one set of parts. It is dark on a dark
+// site and light on a light one; a site can recolor it through the custom properties below.
+
+$follow-inset: 16px !default;
+$follow-sans: $footer-font-family !default;
+
+.es-follow {
+  --es-follow-ink: rgba(255, 255, 255, .94);
+  --es-follow-edge: rgba(0, 0, 0, .12);
+  --es-follow-text: #1d1d21;
+  --es-follow-muted: #64646c;
+  --es-follow-field: rgba(0, 0, 0, .04);
+  --es-follow-hover: rgba(0, 0, 0, .07);
+  --es-follow-accent: #{$title-accent-color};
+  --es-follow-accent-hover: #{lighten($title-accent-color, 6%)};
+  --es-follow-on-accent: white;
+  --es-follow-shadow: rgba(0, 0, 0, .18);
+}
+
+.es-dark-mode .es-follow {
+  --es-follow-ink: rgba(11, 11, 13, .9);
+  --es-follow-edge: rgba(255, 255, 255, .14);
+  --es-follow-text: #f3f3f5;
+  --es-follow-muted: #a9a9b0;
+  --es-follow-field: rgba(255, 255, 255, .06);
+  --es-follow-hover: rgba(255, 255, 255, .1);
+  --es-follow-accent: #f2a65a;
+  --es-follow-accent-hover: #f5ba7f;
+  --es-follow-on-accent: #1a1206;
+  --es-follow-shadow: rgba(0, 0, 0, .45);
+}
+
+.es-follow {
+  position: fixed;
+  z-index: 750;  // Over the track map's corner widget (700), under the header (800).
+  right: $follow-inset;
+  bottom: calc(var(--es-follow-lift, #{$follow-inset}) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column-reverse;  // The pill's panel opens upward, above it.
+  align-items: flex-end;
+  gap: 10px;
+  max-width: calc(100vw - #{2 * $follow-inset});
+  color: var(--es-follow-text);
+  font-family: $follow-sans;
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .4s ease, transform .4s ease, bottom .3s ease;
+  pointer-events: none;
+
+  &[hidden] { display: none; }
+
+  &.is-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  // While the form at the foot of the page is in view, the prompt steps aside for it.
+  &.is-shown.is-tucked {
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+
+  a { color: inherit; }
+
+  p {
+    margin: 0;
+    width: auto;
+    max-width: none;
+    text-align: left;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------- the shared parts
+.es-follow-panel {
+  position: relative;
+  width: 21rem;
+  max-width: 100%;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 1px solid var(--es-follow-edge);
+  border-radius: 12px;
+  background: var(--es-follow-ink);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px var(--es-follow-shadow);
+}
+
+.es-follow-close {
+  position: absolute;
+  top: .35rem;
+  right: .4rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--es-follow-muted) !important;
+  font-size: 1.3rem !important;
+  line-height: 1;
+
+  &:hover, &:focus-visible {
+    background: var(--es-follow-hover);
+    color: var(--es-follow-text) !important;
+  }
+}
+
+.es-follow-kicker {
+  padding-right: 1.5rem;
+  color: var(--es-follow-accent);
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.es-follow-text {
+  margin-top: .35rem !important;
+  padding-right: .5rem;
+  font-weight: 400;
+}
+
+.es-follow-form {
+  display: flex;
+  gap: .5rem;
+  margin-top: .8rem;
+
+  &[hidden] { display: none; }
+
+  input[type=email] {
+    flex: 1;
+    min-width: 0;
+    padding: .5rem .75rem;
+    border: 1px solid var(--es-follow-edge);
+    border-radius: 999px;
+    background: var(--es-follow-field);
+    color: var(--es-follow-text);
+    font: inherit;
+    font-size: .9rem;
+
+    &::placeholder { color: var(--es-follow-muted); }
+
+    &:focus {
+      outline: none;
+      border-color: var(--es-follow-accent);
+    }
+  }
+
+  button {
+    flex: none;
+    padding: .5rem 1rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--es-follow-accent);
+    color: var(--es-follow-on-accent) !important;
+    font-weight: 600;
+    font-size: .78rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+
+    &:hover, &:focus-visible { background: var(--es-follow-accent-hover); }
+  }
+}
+
+.es-follow-thanks {
+  margin-top: .8rem !important;
+  color: var(--es-follow-accent);
+
+  &[hidden] { display: none; }
+}
+
+.es-follow-or {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .9rem;
+  margin-top: .8rem !important;
+  color: var(--es-follow-muted);
+  font-size: .82rem;
+
+  a {
+    color: var(--es-follow-muted) !important;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover, &:focus-visible { color: var(--es-follow-text) !important; }
+  }
+}
+
+.es-follow-pill {
+  display: none;
+  align-items: center;
+  border: 1px solid var(--es-follow-edge);
+  border-radius: 999px;
+  background: var(--es-follow-ink);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px var(--es-follow-shadow);
+
+  .es-follow-open {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    padding: .6rem .4rem .6rem 1.1rem;
+    border: 0;
+    background: transparent;
+    font-weight: 600;
+    font-size: .74rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    i { color: var(--es-follow-accent); }
+  }
+
+  .es-follow-close {
+    position: static;
+    margin-right: .25rem;
+    width: 1.8rem;
+    height: 1.8rem;
+    font-size: 1.1rem !important;
+  }
+}
+
+// ------------------------------------------------------------------------------------------------------ the pill
+// Only the pill, until the reader opens it; then the card rises above it.
+.es-follow[data-variant=pill] {
+  .es-follow-pill { display: flex; }
+  .es-follow-panel { display: none; }
+
+  &.is-open .es-follow-panel {
+    display: block;
+    animation: es-follow-rise .25s ease;
+  }
+
+  &.is-open .es-follow-pill .es-follow-close { display: none; }
+}
+
+@keyframes es-follow-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------------- the bar
+// The card's parts in a row across the foot of the window, or of the text column in a site's split view (which
+// sets `es-split` on the page and `--split-col` to the column's width).
+.es-follow[data-variant=bar] {
+  left: $follow-inset;
+  align-items: stretch;
+
+  .es-follow-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.5rem;
+    width: auto;
+    padding: .7rem 3rem .7rem 1.2rem;
+  }
+
+  .es-follow-close {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .es-follow-words {
+    display: flex;
+    align-items: baseline;
+    gap: .9rem;
+    flex: 1 1 22rem;
+  }
+
+  .es-follow-kicker { padding-right: 0; white-space: nowrap; }
+  .es-follow-text { margin-top: 0 !important; }
+
+  .es-follow-form {
+    flex: 0 1 22rem;
+    margin-top: 0;
+  }
+
+  .es-follow-thanks { margin-top: 0 !important; }
+  .es-follow-or { margin-top: 0 !important; }
+  .es-follow-or-label { display: none; }
+}
+
+.es-split .es-follow[data-variant=bar] {
+  left: auto;
+  width: calc(var(--split-col) - #{2 * $follow-inset});
+
+  .es-follow-panel {
+    display: block;
+    padding: 1rem 1.2rem;
+  }
+
+  .es-follow-close {
+    top: .35rem;
+    transform: none;
+  }
+
+  .es-follow-words { display: block; }
+  .es-follow-kicker { padding-right: 1.5rem; }
+  .es-follow-text { margin-top: .35rem !important; }
+  .es-follow-form { margin-top: .8rem; }
+  .es-follow-or { margin-top: .8rem !important; }
+}
+
+// --------------------------------------------------------------------------------------------------- small screens
+@media screen and (max-width: 600px) {
+  .es-follow { font-size: 14px; }
+
+  .es-follow[data-variant=card], .es-follow[data-variant=bar] {
+    left: $follow-inset;
+    align-items: stretch;
+
+    .es-follow-panel { width: auto; }
+  }
+
+  .es-follow[data-variant=bar] {
+    .es-follow-panel { padding-right: 2.75rem; }
+    .es-follow-words { flex-basis: 100%; }
+    .es-follow-text { display: none; }
+    .es-follow-form { flex: 1 1 100%; }
+    .es-follow-close { top: .9rem; transform: none; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .es-follow { transition: none; }
+  .es-follow[data-variant=pill].is-open .es-follow-panel { animation: none; }
+}
