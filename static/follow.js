@@ -13,6 +13,11 @@
   const el = document.getElementById('es-follow');
   if (!el) return;
 
+  // It repeats the invitation at the foot of the page (`#subscribe`), so a site or page that empties or hides
+  // that goes without this too.
+  const footer = document.getElementById('subscribe');
+  if (!footer || !footer.children.length || getComputedStyle(footer).display === 'none') return;
+
   const KEY = 'es-follow';
   const DAY = 24 * 60 * 60 * 1000;
 
@@ -200,8 +205,7 @@
   }));
 
   // The form at the foot of the page asks the same thing; while it's in view, the prompt steps out of the way.
-  const footer = document.getElementById('subscribe');
-  if (footer && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       el.classList.toggle('is-tucked', entry.isIntersecting);
     }).observe(footer);

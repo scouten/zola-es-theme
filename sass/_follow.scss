@@ -45,7 +45,7 @@ $follow-sans: $footer-font-family !default;
   font-family: $follow-sans;
   font-size: 15px;
   line-height: 1.4;
-  text-align: left;  // It sits in the footer, which centers its text.
+  text-align: left;
   opacity: 0;
   transform: translateY(12px);
   transition: opacity .4s ease, transform .4s ease, bottom .3s ease;

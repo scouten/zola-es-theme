@@ -202,16 +202,16 @@
         </li>
       </ul> 
     </inner>
-
-    {#- The same invitation, in a small card for a reader who has spent a while here (templates/follow.html). A
-        site that empties this block for itself goes without it, and so does a page that empties `follow`. -#}
-    {%- block follow -%}
-    {%- if config.extra | get(key="follow_prompt", default=true) -%}
-    {%- include "follow.html" -%}
-    {%- endif -%}
-    {%- endblock follow -%}
     {%- endblock cta -%}
   </cta>
+
+  {#- The same invitation, in a small card for a reader who has spent a while here (templates/follow.html). It
+      stands down wherever the block above is emptied or hidden, and a page can empty `follow` to leave it out. -#}
+  {%- block follow -%}
+  {%- if config.extra | get(key="follow_prompt", default=true) -%}
+  {%- include "follow.html" -%}
+  {%- endif -%}
+  {%- endblock follow -%}
 
   <footer>
     {%- block footer -%}
