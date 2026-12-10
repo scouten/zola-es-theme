@@ -44,7 +44,7 @@
     <p class="es-follow-thanks" hidden>Thank you! Look for an email from Buttondown to confirm.</p>
     <p class="es-follow-or">
       <span class="es-follow-or-label">Or follow along:</span>
-      <a href="{{ config.extra.mastodon_site_url | default(value='https://ericscouten.social/@scouten') }}" data-follow="mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i> Mastodon</a>
+      <a href="https://ericscouten.social/@scouten" data-follow="mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i> Mastodon</a>
       {%- if config.generate_feeds %}
       <a href="{{ get_url(path=config.feed_filenames | first, trailing_slash=false) | safe }}" data-follow="rss"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
       {%- endif %}
