@@ -266,7 +266,6 @@ $track-widget-map-height: 270px !default;
 .es-track-widget.is-corner {
   position: fixed; left: 16px; bottom: 16px; z-index: 700;
   width: $track-widget-width; border-radius: 14px; border: 1px solid var(--es-track-edge); box-shadow: var(--es-track-shadow);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
   transition: opacity .35s ease;
 
   &.pos-right { left: auto; right: 16px; }
