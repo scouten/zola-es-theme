@@ -91,8 +91,6 @@ $follow-sans: $footer-font-family !default;
   border: 1px solid var(--es-follow-edge);
   border-radius: 12px;
   background: var(--es-follow-ink);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px var(--es-follow-shadow);
 }
 
@@ -203,8 +201,6 @@ $follow-sans: $footer-font-family !default;
   border: 1px solid var(--es-follow-edge);
   border-radius: 999px;
   background: var(--es-follow-ink);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 6px 20px var(--es-follow-shadow);
 
   .es-follow-open {
