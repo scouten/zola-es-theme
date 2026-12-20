@@ -45,14 +45,16 @@ html {
     .es-tag a { color: #999; }
   }
 
-  ul li {
+  // Indent each item so its bullet or number sits inside the text column.
+  ul li, ol li {
     margin: .25em 0 .25em 1.5em;
-    list-style: disc;
 
     p:first-of-type {
       font-size: 1.30rem !important;
     }
   }
+
+  ul li { list-style: disc; }
 
   .breadcrumb {
     font-family: $header-font-family;
