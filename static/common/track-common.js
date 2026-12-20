@@ -227,6 +227,48 @@
         };
         if (!country) l.paint['line-dasharray'] = [0.01, 2.2];
       });
+
+      // The line between the Republic of Cyprus and Turkish-controlled Northern Cyprus is tagged as an
+      // admin level 3 boundary, which no stock layer draws as a border (the dark style has no level 3 layer at
+      // all), while the British bases' borders, at level 2, show. So it is drawn like a country border, from a
+      // copy of the style's last country layer limited to level 3 lines on the island.
+      //
+      // The tiles also carry two straight lines from the coast at the Kokkina exclave out to sea (to the
+      // 12-mile limit), untagged as maritime and in the same feature as the land line, so no filter can drop
+      // them. Each is painted over in water, by a line a little wider than the border at every zoom, run from
+      // its point on the coast to a little past its far end.
+      const countryLayer = style.layers.filter(l => l.type === 'line' && /boundary_(country|2$)/.test(l.id)).pop();
+      if (countryLayer) {
+        const cyprus = { type: 'Polygon', coordinates: [[[32.2, 34.5], [34.7, 34.5], [34.7, 35.75], [32.2, 35.75], [32.2, 34.5]]] };
+        const line = JSON.parse(JSON.stringify(countryLayer));
+        line.id = 'es-boundary-cyprus';
+        line.filter = ['all', ['==', ['get', 'admin_level'], 3], ['!=', ['get', 'maritime'], 1], ['within', cyprus]];
+
+        const beyond = ([x0, y0], [x1, y1]) => [[x0, y0], [x1 + (x1 - x0) * .05, y1 + (y1 - y0) * .05]];
+
+        style.sources['es-kokkina-sea'] = {
+          type: 'geojson',
+          data: {
+            type: 'Feature',
+            properties: {},
+            geometry: {
+              type: 'MultiLineString',
+              coordinates: [beyond([32.6344, 35.1961], [32.5927, 35.3948]), beyond([32.7089, 35.1906], [32.6711, 35.3991])],
+            },
+          },
+        };
+
+        const sea = {
+          id: 'es-kokkina-sea',
+          type: 'line',
+          source: 'es-kokkina-sea',
+          layout: { 'line-cap': 'butt' },
+          paint: { 'line-color': water, 'line-width': widen((line.paint && line.paint['line-width']) || 1, 3) },
+        };
+
+        style.layers.splice(style.layers.indexOf(countryLayer) + 1, 0, line, sea);
+      }
+
       style.layers.forEach(l => {
         if (isRoad(l)) {
           const paint = Object.assign({}, l.paint, { 'line-color': isMajor(l) ? roadMajor : road, 'line-opacity': 1 });
