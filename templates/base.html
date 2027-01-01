@@ -104,7 +104,7 @@
     <div class="header-links">
       {#- The link would only point back at the page it sits on. -#}
       {%- if config.extra.es_site != "com" or current_path | default(value="") != "/about/" -%}
-      <a class="about-link" href="https://ericscouten.com/about/">About<span class="about-link__name"> Eric</span></a>
+      <a class="about-link" href="{% if config.extra.es_site == "com" %}/about/{% else %}https://ericscouten.com/about/{% endif %}">About<span class="about-link__name"> Eric</span></a>
       {%- endif -%}
       {%- if config.build_search_index -%}
       <div class="search-assembly">
