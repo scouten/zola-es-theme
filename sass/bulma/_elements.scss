@@ -83,6 +83,12 @@ $icon-dimensions-small: 1rem !default;
     height: $icon-dimensions-small;
     width: $icon-dimensions-small;
   }
+
+  // An SVG icon has no text baseline, so its bottom edge lands on the baseline of the adjoining text. Lower it by the
+  // descent that Font Awesome's web font has built in, so that both kinds of icon line up the same way.
+  &:has(> .svg-inline--fa) {
+    vertical-align: -.125em;
+  }
 }
 
 // Image.

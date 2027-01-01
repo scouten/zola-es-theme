@@ -104,7 +104,7 @@
     <div class="header-links">
       {#- The link would only point back at the page it sits on. -#}
       {%- if config.extra.es_site != "com" or current_path | default(value="") != "/about/" -%}
-      <a class="about-link" href="https://ericscouten.com/about/">About<span class="about-link__name"> Eric</span></a>
+      <a class="about-link" href="{% if config.extra.es_site == "com" %}/about/{% else %}https://ericscouten.com/about/{% endif %}">About<span class="about-link__name"> Eric</span></a>
       {%- endif -%}
       {%- if config.build_search_index -%}
       <div class="search-assembly">
@@ -160,6 +160,18 @@
           <a rel="me" href="https://ericscouten.social/@scouten">
             <span class="icon is-small"><i class="fab fa-mastodon"></i></span>
             <b>Mastodon</b> <span class="optional">@scouten@ericscouten.social</span>
+          </a>
+        </li>
+        <li>
+          <a rel="me" href="https://pixelfed.social/@scouten">
+            <span class="icon is-small"><i class="fab fa-pixelfed"></i></span>
+            <b>Pixelfed</b> <span class="optional">@scouten@pixelfed.social</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/escouten/">
+            <span class="icon is-small"><i class="fab fa-instagram"></i></span>
+            <b>Instagram</b> <span class="optional">@escouten</span>
           </a>
         </li>
         <li>
